@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LivingSoul · Aimi</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="side" id="side">
+    <div class="brand">LivingSoul</div>
+    <button class="primary" id="new-chat">Новый разговор</button>
+    <ul class="conversations" id="conversations"></ul>
+  </aside>
+
+  <main class="chat">
+    <header>
+      <button class="ghost narrow" data-toggle="side" aria-label="Разговоры">☰</button>
+      <img class="avatar" src="assets/icon.svg" alt="">
+      <div class="who">
+        <h1>Aimi</h1>
+        <p class="mood" id="mood" data-mood="calm">…</p>
+      </div>
+      <button class="ghost" data-toggle="panel">Об Aimi</button>
+    </header>
+
+    <div class="banner" id="banner" hidden></div>
+    <section class="messages" id="messages" aria-live="polite"></section>
+    <div class="typing" id="typing" hidden><i></i><i></i><i></i> Aimi печатает</div>
+    <div class="error" id="error" role="alert" hidden>
+      <span id="error-text"></span>
+      <button class="ghost" id="retry">Повторить</button>
+    </div>
+
+    <form id="composer">
+      <button type="button" class="ghost" id="initiate" title="Пусть Aimi напишет первой">Начни ты</button>
+      <textarea id="input" rows="1" maxlength="4000" placeholder="Напиши Aimi…" aria-label="Сообщение"></textarea>
+      <button class="primary" id="send">Отправить</button>
+    </form>
+  </main>
+
+  <aside class="panel" id="panel">
+    <button class="ghost narrow" data-toggle="panel">Закрыть</button>
+    <nav class="tabs">
+      <button type="button" data-tab="life" class="active">Жизнь Aimi</button>
+      <button type="button" data-tab="memory">Память</button>
+      <button type="button" data-tab="tune">Настройка</button>
+    </nav>
+
+    <div class="tab" id="tab-life">
+      <p id="profile-summary"></p>
+      <ul class="people" id="people"></ul>
+      <h2>Дневник <small>(вымышленный)</small></h2>
+      <button class="primary" id="advance">Что нового у Aimi?</button>
+      <ul class="cards" id="diary"></ul>
+      <h2>Почему менялось настроение</h2>
+      <ul class="cards" id="mood-log"></ul>
+      <h2>Новости Сакарьи и Турции</h2>
+      <button class="ghost" id="load-aimi-news">Показать настоящие новости</button>
+      <ul class="news" id="aimi-news"></ul>
+    </div>
+
+    <div class="tab" id="tab-tune" hidden>
+      <h2>Чему Aimi научилась</h2>
+      <p class="hint">Оценивай её реплики кнопками под сообщениями.</p>
+      <ul class="cards" id="parameters"></ul>
+      <h2>Что изменилось</h2>
+      <ul class="cards" id="adaptation-log"></ul>
+      <button class="ghost" id="reset-adaptation">Сбросить адаптацию</button>
+    </div>
+
+    <div class="tab" id="tab-memory" hidden>
+
+    <h2>Что Aimi помнит</h2>
+    <ul class="memories" id="memories"></ul>
+    <form id="memory-form" class="stack">
+      <select id="memory-category" aria-label="Категория"></select>
+      <input id="memory-content" maxlength="300" placeholder="Факт о тебе" required aria-label="Факт">
+      <div class="row">
+        <button class="primary" id="memory-save">Добавить</button>
+        <button type="button" class="ghost" id="memory-cancel" hidden>Отмена</button>
+      </div>
+    </form>
+
+    </div>
+
+    <details>
+    <summary>Общие настройки и погода</summary>
+    <form id="preferences" class="stack">
+      <label>Твой город <input name="city" maxlength="80" placeholder="Например, Sakarya"></label>
+      <label>Длина ответов
+        <select name="reply_length"><option value="short">коротко</option><option value="detailed">подробнее</option></select>
+      </label>
+      <label>Колкость
+        <select name="sharpness"><option value="soft">мягче</option><option value="normal">как есть</option><option value="sharp">острее</option></select>
+      </label>
+      <label>Может писать первой
+        <select name="initiative"><option value="on">да</option><option value="off">нет</option></select>
+      </label>
+      <button class="ghost">Сохранить настройки</button>
+    </form>
+
+    <h2>Реальный мир</h2>
+    <div class="row">
+      <button class="ghost" id="load-weather">Погода</button>
+      <button class="ghost" id="load-news">Новости</button>
+    </div>
+    <ul class="news" id="news"></ul>
+
+    <h2>Сброс</h2>
+    <button class="ghost" id="reset-mood">Сбросить настроение</button>
+    </details>
+  </aside>
+  <script src="main.js"></script>
+</body>
+</html>
