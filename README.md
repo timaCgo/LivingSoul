@@ -174,3 +174,13 @@ API с описанием: http://127.0.0.1:8000/docs (Swagger загружае�
 
 Позже по просьбе автора изменён характер, добавлены друзья, парень Тима и история 31. Поле `memory` во всех 30 историях
 пустое и не используется. Готового фронтенда в материалах не было.
+
+
+## Как получить ключ
+
+1. Открой https://aistudio.google.com/apikey и войди через Google.
+2. Создай API-ключ (есть бесплатный тариф).
+3. Скопируй `.env.example` в `.env` и впиши ключ после `AI_API_KEY=`.
+
+`AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`
+`AI_MODEL=gemini-3.5-flash-lite`
