@@ -38,6 +38,10 @@ async function api(path, method = "GET", body) {
     throw new Error("Сервер не отвечает. Он запущен?");
   }
   if (response.status === 204) return null;
+  // FastAPI always answers with JSON; anything else means a static host replied.
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    throw new Error("Сервер Aimi не подключён. Чат, память, дневник и новости пока не работают.");
+  }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     throw new Error(typeof data.detail === "string" ? data.detail : "Проверь введённые данные.");
