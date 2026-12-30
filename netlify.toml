@@ -1,0 +1,19 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Netlify раздаёт только интерфейс. Python (FastAPI) здесь не запускается:
+# бэкенд нужно разместить отдельно и подключить правилом ниже.
+[build]
+  publish = "frontend"
+
+# Когда у бэкенда появится свой адрес, раскомментируй правило и подставь его.
+# Сначала прочитай раздел «Публикация в интернете» в README.
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://АДРЕС-БЭКЕНДА/api/:splat"
+#   status = 200
+
+# Раньше сайт открывался по адресу /frontend/. Старые ссылки ведут на главную.
+[[redirects]]
+  from = "/frontend/*"
+  to = "/:splat"
+  status = 301
